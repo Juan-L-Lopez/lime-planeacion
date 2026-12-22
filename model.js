@@ -3,7 +3,7 @@
   "use strict";
   const VERSION = 1;
   const STATUSES = ["pending", "current", "failed", "approved"];
-  const clean = () => ({version: VERSION, records:{}, custom:[], activities:{}, checks:{}, evaluations:{},
+  const clean = () => ({version: VERSION, semester:null, records:{}, custom:[], slotLinks:{}, activities:{}, checks:{}, evaluations:{},
     terms:[{id:1,courses:[]}], assumeCurrent:false});
   const allCourses = (state, curriculum) => [...curriculum.courses, ...state.custom];
   const courseMap = (state, curriculum) => new Map(allCourses(state,curriculum).map(c=>[c.code,c]));
@@ -22,20 +22,46 @@
   function normalize(input, curriculum) {
     if (!input || input.version !== VERSION || typeof input !== "object" || Array.isArray(input)) throw new Error("El archivo no corresponde a un respaldo compatible de Planeador LIME.");
     const state = clean();
+    if (input.semester !== undefined && input.semester !== null && !integer(input.semester,1,30)) throw new Error("El semestre actual no es válido.");
+    state.semester=input.semester??null;
     const areaMap = new Map(curriculum.areas.map(a=>[a.name,a]));
     const known = new Set(curriculum.courses.map(c=>c.code));
+    const slots = new Map((curriculum.slots||[]).map(slot=>[slot.code,slot]));
     if (!Array.isArray(input.custom) || input.custom.length > 100) throw new Error("El catálogo adicional no es válido.");
+    const migratedCodes=new Map();
+    const originalCodes=new Set(input.custom.map(c=>c?.code));
     for (const c of input.custom) {
       if (!c || typeof c.code !== "string" || !/^[A-Z0-9][A-Z0-9_-]{0,19}$/.test(c.code) || known.has(c.code) || typeof c.name !== "string" || !c.name.trim() || c.name.length>100 || !areaMap.get(c.area)?.elective || !integer(c.credits,1,20)) throw new Error("Hay una optativa adicional con datos inválidos.");
-      state.custom.push({code:c.code,name:c.name.trim(),area:c.area,credits:c.credits,elective:true,level:null,verified:false,prerequisites:[]});
-      known.add(c.code);
+      let code=c.code, name=c.name.trim();
+      if (slots.has(code)) {
+        if (input.slotLinks!==undefined || migratedCodes.has(code)) throw new Error("La clave corresponde a una plaza optativa del Kárdex.");
+        let prefix=1;
+        let replacement="PREV-"+code;
+        while(known.has(replacement)||originalCodes.has(replacement)) replacement="PREV"+prefix+++"-"+code;
+        migratedCodes.set(code,replacement);
+        name=(name.slice(0,82)+" (registro previo)");
+        if(slots.get(code).area===c.area) state.slotLinks[code]=replacement;
+        code=replacement;
+      }
+      state.custom.push({code,name,area:c.area,credits:c.credits,elective:true,level:null,verified:false,prerequisites:[]});
+      known.add(code);
+    }
+    const linked = new Set();
+    const catalog = courseMap(state,curriculum);
+    for (const [slotCode,courseCode] of Object.entries(input.slotLinks||{})) {
+      const slot=slots.get(slotCode), course=catalog.get(courseCode);
+      if (!slot || !course?.elective || course.area!==slot.area || linked.has(courseCode)) throw new Error("Hay una asignación de plaza optativa inválida o duplicada.");
+      state.slotLinks[slotCode]=courseCode;
+      linked.add(courseCode);
     }
     if (!input.records || Array.isArray(input.records) || typeof input.records !== "object") throw new Error("El historial no es válido.");
-    for (const [code,r] of Object.entries(input.records)) {
+    for (const [oldCode,r] of Object.entries(input.records)) {
+      const code=migratedCodes.get(oldCode)||oldCode;
       if (!known.has(code) || !validRecord(r)) throw new Error("Hay un registro inválido en "+code+".");
       if (r.status !== "pending" || r.term !== null) state.records[code] = {status:r.status,grade:r.grade,term:r.term};
     }
-    for (const [code, rows] of Object.entries(input.evaluations || {})) {
+    for (const [oldCode, rows] of Object.entries(input.evaluations || {})) {
+      const code=migratedCodes.get(oldCode)||oldCode;
       if (!known.has(code) || !Array.isArray(rows) || rows.length > 50 || !rows.every(row=>row && typeof row.name==="string" && row.name.trim() && row.name.length<=100 && num(row.weight,0,100) && (row.grade===null || hasGrade(row.grade)))) throw new Error("Hay evaluaciones de materia inválidas.");
       if (rows.length) state.evaluations[code]=rows.map(row=>({name:row.name.trim(),weight:row.weight,grade:row.grade}));
     }
@@ -55,9 +81,10 @@
       if (!integer(t.id,1,10000) || ids.has(t.id) || !Array.isArray(t.courses)) throw new Error("Hay un semestre inválido.");
       ids.add(t.id);
       const courses = t.courses.map(p=>{
-        if (!known.has(p.code) || assigned.has(p.code) || (p.grade !== null && !hasGrade(p.grade))) throw new Error("La planeación contiene una materia inválida o repetida.");
-        assigned.add(p.code);
-        return {code:p.code,grade:p.grade};
+        const code=migratedCodes.get(p.code)||p.code;
+        if (!known.has(code) || assigned.has(code) || (p.grade !== null && !hasGrade(p.grade))) throw new Error("La planeación contiene una materia inválida o repetida.");
+        assigned.add(code);
+        return {code,grade:p.grade};
       }).filter(p=>record(state,p.code).status!=="approved");
       return {id:t.id,courses};
     });

@@ -69,7 +69,7 @@ const CURRICULUM = {
       "credits": 3,
       "elective": false,
       "level": 1,
-      "verified": false,
+      "verified": true,
       "prerequisites": []
     },
     {
@@ -89,7 +89,7 @@ const CURRICULUM = {
       "credits": 1,
       "elective": false,
       "level": 1,
-      "verified": false,
+      "verified": true,
       "prerequisites": []
     },
     {
@@ -99,7 +99,7 @@ const CURRICULUM = {
       "credits": 6,
       "elective": false,
       "level": 1,
-      "verified": false,
+      "verified": true,
       "prerequisites": []
     },
     {
@@ -143,7 +143,7 @@ const CURRICULUM = {
       "credits": 3,
       "elective": false,
       "level": 2,
-      "verified": false,
+      "verified": true,
       "prerequisites": []
     },
     {
@@ -153,7 +153,7 @@ const CURRICULUM = {
       "credits": 3,
       "elective": false,
       "level": 2,
-      "verified": false,
+      "verified": true,
       "prerequisites": []
     },
     {
@@ -173,7 +173,7 @@ const CURRICULUM = {
       "credits": 2,
       "elective": false,
       "level": 2,
-      "verified": false,
+      "verified": true,
       "prerequisites": []
     },
     {
@@ -183,7 +183,7 @@ const CURRICULUM = {
       "credits": 3,
       "elective": false,
       "level": 3,
-      "verified": false,
+      "verified": true,
       "prerequisites": []
     },
     {
@@ -331,7 +331,7 @@ const CURRICULUM = {
       "credits": 3,
       "elective": true,
       "level": 8,
-      "verified": false,
+      "verified": true,
       "prerequisites": []
     },
     {
@@ -377,7 +377,7 @@ const CURRICULUM = {
       "credits": 3,
       "elective": false,
       "level": 5,
-      "verified": false,
+      "verified": true,
       "prerequisites": []
     },
     {
@@ -414,7 +414,8 @@ const CURRICULUM = {
       "level": 6,
       "verified": true,
       "prerequisites": [
-        "IILI06083"
+        "IILI06083",
+        "IILI06130"
       ]
     },
     {
@@ -424,8 +425,10 @@ const CURRICULUM = {
       "credits": 3,
       "elective": true,
       "level": 8,
-      "verified": false,
-      "prerequisites": []
+      "verified": true,
+      "prerequisites": [
+        "IILI06130"
+      ]
     },
     {
       "code": "IILI04070",
@@ -448,7 +451,7 @@ const CURRICULUM = {
       "credits": 3,
       "elective": true,
       "level": 6,
-      "verified": false,
+      "verified": true,
       "prerequisites": []
     },
     {
@@ -532,8 +535,10 @@ const CURRICULUM = {
       "credits": 4,
       "elective": false,
       "level": 5,
-      "verified": false,
-      "prerequisites": []
+      "verified": true,
+      "prerequisites": [
+        "IILI04017"
+      ]
     },
     {
       "code": "EALI06037",
@@ -542,7 +547,7 @@ const CURRICULUM = {
       "credits": 6,
       "elective": false,
       "level": 8,
-      "verified": false,
+      "verified": true,
       "prerequisites": []
     },
     {
@@ -552,7 +557,7 @@ const CURRICULUM = {
       "credits": 3,
       "elective": true,
       "level": 9,
-      "verified": false,
+      "verified": true,
       "prerequisites": []
     },
     {
@@ -597,8 +602,10 @@ const CURRICULUM = {
       "credits": 4,
       "elective": true,
       "level": null,
-      "verified": false,
-      "prerequisites": []
+      "verified": true,
+      "prerequisites": [
+        "IILI04017"
+      ]
     },
     {
       "code": "SHLI03018",
@@ -607,7 +614,7 @@ const CURRICULUM = {
       "credits": 3,
       "elective": true,
       "level": 8,
-      "verified": false,
+      "verified": true,
       "prerequisites": []
     },
     {
@@ -637,8 +644,10 @@ const CURRICULUM = {
       "credits": 3,
       "elective": true,
       "level": null,
-      "verified": false,
-      "prerequisites": []
+      "verified": true,
+      "prerequisites": [
+        "IILI03085"
+      ]
     },
     {
       "code": "IILI03167",
@@ -647,8 +656,10 @@ const CURRICULUM = {
       "credits": 3,
       "elective": true,
       "level": null,
-      "verified": false,
-      "prerequisites": []
+      "verified": true,
+      "prerequisites": [
+        "IILI06138"
+      ]
     },
     {
       "code": "IILI03162",
@@ -657,8 +668,10 @@ const CURRICULUM = {
       "credits": 3,
       "elective": true,
       "level": null,
-      "verified": false,
-      "prerequisites": []
+      "verified": true,
+      "prerequisites": [
+        "IILI06143"
+      ]
     },
     {
       "code": "IILI03163",
@@ -667,8 +680,10 @@ const CURRICULUM = {
       "credits": 3,
       "elective": true,
       "level": null,
-      "verified": false,
-      "prerequisites": []
+      "verified": true,
+      "prerequisites": [
+        "IILI04045"
+      ]
     },
     {
       "code": "IILI03081",
@@ -690,8 +705,11 @@ const CURRICULUM = {
       "credits": 4,
       "elective": true,
       "level": null,
-      "verified": false,
-      "prerequisites": []
+      "verified": true,
+      "prerequisites": [
+        "IILI06083",
+        "IILI06138"
+      ]
     },
     {
       "code": "SHLI03062",
@@ -700,7 +718,7 @@ const CURRICULUM = {
       "credits": 3,
       "elective": true,
       "level": 8,
-      "verified": false,
+      "verified": true,
       "prerequisites": []
     },
     {
@@ -742,8 +760,10 @@ const CURRICULUM = {
       "credits": 3,
       "elective": true,
       "level": null,
-      "verified": false,
-      "prerequisites": []
+      "verified": true,
+      "prerequisites": [
+        "IILI04045"
+      ]
     },
     {
       "code": "IILI03164",
@@ -752,8 +772,11 @@ const CURRICULUM = {
       "credits": 3,
       "elective": true,
       "level": null,
-      "verified": false,
-      "prerequisites": []
+      "verified": true,
+      "prerequisites": [
+        "EALI03014",
+        "IILI06130"
+      ]
     },
     {
       "code": "IILI06142",
@@ -780,5 +803,119 @@ const CURRICULUM = {
         "IILI04041"
       ]
     }
-  ]
+  ],
+  "slots": [
+    {
+      "code": "IILI03159",
+      "name": "Optativa V",
+      "area": "Área de profundización",
+      "credits": 4,
+      "elective": true,
+      "slot": true,
+      "level": 10,
+      "verified": true,
+      "prerequisites": []
+    },
+    {
+      "code": "SHLI03082",
+      "name": "Optativa complementaria II",
+      "area": "Área complementaria",
+      "credits": 3,
+      "elective": true,
+      "slot": true,
+      "level": 9,
+      "verified": true,
+      "prerequisites": []
+    },
+    {
+      "code": "IILI03158",
+      "name": "Optativa IV",
+      "area": "Área de profundización",
+      "credits": 3,
+      "elective": true,
+      "slot": true,
+      "level": 9,
+      "verified": true,
+      "prerequisites": []
+    },
+    {
+      "code": "IILI02160",
+      "name": "Optativa transversal I",
+      "area": "Área de profundización",
+      "credits": 2,
+      "elective": true,
+      "slot": true,
+      "level": 9,
+      "verified": true,
+      "prerequisites": []
+    },
+    {
+      "code": "IILI02161",
+      "name": "Optativa transversal II",
+      "area": "Área de profundización",
+      "credits": 2,
+      "elective": true,
+      "slot": true,
+      "level": 9,
+      "verified": true,
+      "prerequisites": []
+    },
+    {
+      "code": "NELI03019",
+      "name": "Optativa complementaria I",
+      "area": "Área complementaria",
+      "credits": 3,
+      "elective": true,
+      "slot": true,
+      "level": 9,
+      "verified": true,
+      "prerequisites": []
+    },
+    {
+      "code": "IILI03170",
+      "name": "Optativa complementaria III",
+      "area": "Área complementaria",
+      "credits": 3,
+      "elective": true,
+      "slot": true,
+      "level": 9,
+      "verified": true,
+      "prerequisites": []
+    },
+    {
+      "code": "IILI03157",
+      "name": "Optativa III",
+      "area": "Área de profundización",
+      "credits": 3,
+      "elective": true,
+      "slot": true,
+      "level": 8,
+      "verified": true,
+      "prerequisites": []
+    },
+    {
+      "code": "IILI03156",
+      "name": "Optativa II",
+      "area": "Área de profundización",
+      "credits": 3,
+      "elective": true,
+      "slot": true,
+      "level": 7,
+      "verified": true,
+      "prerequisites": []
+    },
+    {
+      "code": "IILI03155",
+      "name": "Optativa I",
+      "area": "Área de profundización",
+      "credits": 3,
+      "elective": true,
+      "slot": true,
+      "level": 6,
+      "verified": true,
+      "prerequisites": []
+    }
+  ],
+  "reviewedAt": "2026-12-22",
+  "officialNetwork": "https://www.dae.ugto.mx/SIIAEAlumnos/Main/Kardex/wfAvancePlanEstudios.aspx"
 };

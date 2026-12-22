@@ -6,3 +6,39 @@
 
 @media(max-width:690px){.navigation nav{flex-wrap:wrap;gap:0;overflow:visible}.navigation a{padding:10px 8px 8px;font-size:11px}.nav-band .shell{padding:0 6px}.navigation{display:block}.hero h1{font-size:2.55rem}}
 .toolbar{grid-template-columns:1.4fr 1fr .8fr .8fr .8fr}.evaluations{border-top:1px solid var(--line);padding-top:10px}.evaluations summary{cursor:pointer;font-weight:750;font-size:13px;margin-bottom:10px}.evaluations #evaluation-summary{font-size:11px;line-height:1.5;color:var(--sub);margin:6px 0}.evaluation-row{display:grid;grid-template-columns:1.5fr 85px 75px 30px;align-items:end;gap:6px;margin:8px 0}.evaluation-row .icon-button{height:39px}.evaluations>.button{margin:5px 0}.evaluations>.subtle{margin-top:6px}dialog{max-height:90vh;overflow:auto}@media(max-width:1000px){.toolbar{grid-template-columns:1fr 1fr}}@media(max-width:480px){.evaluation-row{grid-template-columns:1.4fr 65px 58px 28px}.evaluation-row input{padding:6px}}
+/* Historial inicial y plazas del Kárdex */
+.profile-strip{display:flex;justify-content:space-between;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:6px;padding:12px 15px;margin:0 0 14px}
+.profile-strip strong{display:block;font-size:14px;font-weight:780}
+.profile-strip span{display:block;font-size:12px;color:var(--sub);margin-top:3px}
+.profile-actions{display:flex;align-items:center;gap:14px}
+.dot.slot{background:#fff;border:1px dashed #967b51}
+.status.slot{background:#fff6df;color:#795823;border:1px dashed #c5a666}
+.graph-node.slot-node{border-style:dashed;border-left:4px solid #ad8546}
+.graph-node.slot{background:#fff9ea}
+.history-dialog{width:min(1030px,calc(100% - 26px))}
+.history-controls{display:grid;grid-template-columns:1fr 1.5fr 1.5fr;gap:10px}
+.history-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#history-table{max-height:46vh;overflow:auto;border:1px solid var(--line);border-radius:5px}
+#history-table .table-wrap{overflow:visible;min-width:720px}
+#history-table th{position:sticky;top:0;z-index:1}
+#history-table td{padding:7px 8px}
+#history-table td input,#history-table td select{font-size:12px;min-height:33px;padding:5px 7px}
+#history-table td input{width:85px}
+#history-table input:disabled{background:#f3f5f7;opacity:.7}
+@media(max-width:690px){.profile-strip{align-items:flex-start;flex-direction:column}.profile-actions{width:100%;justify-content:space-between}.history-controls{grid-template-columns:1fr}.history-dialog form{padding:15px}.history-dialog{max-height:93vh}.history-actions{align-items:flex-start;flex-direction:column}.page-title>.actions{margin-top:0}}
+@media(max-width:690px){
+  #history-table{max-height:38vh}
+  #history-table .table-wrap{min-width:0}
+  #history-table table,#history-table tbody{display:block}
+  #history-table thead{display:none}
+  #history-table tr{display:grid;grid-template-columns:1fr 1fr;gap:4px 7px;padding:10px 9px;border-bottom:1px solid var(--line)}
+  #history-table td{display:block;border:0;padding:2px}
+  #history-table td:first-child,#history-table td:nth-child(4){grid-column:1/-1}
+  #history-table td:nth-child(2)::before{content:"Sem. sugerido ";font-size:10px;color:var(--sub)}
+  #history-table td:nth-child(3)::before{content:"Créditos ";font-size:10px;color:var(--sub)}
+  #history-table td:nth-child(4)::before{content:"Estado real";display:block;font-size:10px;color:var(--sub);margin-bottom:3px}
+  #history-table td:nth-child(5)::before{content:"Calificación";display:block;font-size:10px;color:var(--sub);margin-bottom:3px}
+  #history-table td:nth-child(6)::before{content:"Sem. real";display:block;font-size:10px;color:var(--sub);margin-bottom:3px}
+  #history-table td input{width:100%}
+  .history-dialog .dialog-actions{position:sticky;bottom:0;background:white;padding:8px 0;z-index:2;border-top:1px solid var(--line)}
+}
