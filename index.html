@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Planea tu trayectoria académica de Ingeniería Mecánica en DICIS, visualiza tus créditos, seriaciones y próximas inscripciones.">
+  <meta name="theme-color" content="#20242a">
+  <title>Planeador LIME | Ingeniería Mecánica</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./curriculum.js" defer></script>
+  <script src="./model.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Ir al contenido</a>
+  <header class="masthead">
+    <div class="shell masthead-inner">
+      <a href="#inicio" class="brand" aria-label="Planeador LIME, inicio"><span class="brand-mark">L<span>·</span>M</span><span><strong>Planeador LIME</strong><small>Ingeniería Mecánica · DICIS</small></span></a>
+      <div class="masthead-right"><span class="campus">Campus Irapuato–Salamanca<br><strong>Universidad de Guanajuato</strong></span><a class="light-button" href="https://www.dae.ugto.mx/SIIAEAlumnos/Main/Kardex/wfKardex.aspx" target="_blank" rel="noopener noreferrer">Mi kárdex ↗</a></div>
+    </div>
+  </header>
+  <div class="nav-band">
+    <div class="shell navigation">
+      <nav aria-label="Secciones del planeador">
+        <a href="#inicio" data-nav="inicio">Mi avance</a><a href="#materias" data-nav="materias">Materias</a><a href="#red" data-nav="red">Red curricular</a><a href="#planeacion" data-nav="planeacion">Planeación</a><a href="#egreso" data-nav="egreso">Egreso y datos</a>
+      </nav>
+      <span id="save-status" class="save-status" role="status">● Datos en este dispositivo</span>
+    </div>
+  </div>
+  <main id="main" class="shell">
+    <section id="inicio" class="page" aria-labelledby="title-inicio">
+      <div class="page-title hero">
+        <div><p class="eyebrow">Plan IS75LI0103 · Enero 2015</p><h1 id="title-inicio">Mi avance académico</h1><p>Conoce tu avance, identifica qué materias te faltan y organiza tus próximas inscripciones.</p></div>
+        <button class="button primary" data-go="materias">Registrar mis materias <span aria-hidden="true">→</span></button>
+      </div>
+      <div id="overview"></div>
+    </section>
+    <section id="materias" class="page" hidden aria-labelledby="title-materias">
+      <div class="page-title"><div><p class="eyebrow">Registro académico</p><h1 id="title-materias">Mis materias</h1><p>Captura las calificaciones y estados de tu kárdex. Puedes editar cualquier registro.</p></div><button class="button" data-action="add-elective">+ Agregar optativa</button></div>
+      <div class="panel">
+        <div id="catalog-summary" class="catalog-summary"></div>
+        <div class="toolbar">
+          <label class="search">Buscar materia<input id="catalog-search" type="search" placeholder="Nombre o clave..."></label>
+          <label>Área<select id="catalog-area"></select></label>
+          <label>Semestre sugerido<select id="catalog-level"></select></label><label>Semestre real<select id="catalog-actual-term"></select></label>
+          <label>Estado<select id="catalog-status"><option value="">Todos</option><option value="approved">Acreditadas</option><option value="current">En curso</option><option value="failed">Reprobadas</option><option value="pending">Pendientes</option></select></label>
+        </div>
+        <div id="catalog-table"></div>
+      </div>
+    </section>
+    <section id="red" class="page" hidden aria-labelledby="title-red">
+      <div class="page-title"><div><p class="eyebrow">Mapa de la carrera</p><h1 id="title-red">Red curricular</h1><p>Explora la trayectoria sugerida de nueve inscripciones y sus relaciones conocidas.</p></div><button class="button" data-action="clear-network">Ver red completa</button></div>
+      <div class="note">Las flechas indican requisitos documentados en SIIAE. Los cursos marcados con <b>?</b> requieren verificación. Haz clic en una materia para consultar sus relaciones.</div>
+      <div class="panel graph-panel"><div class="graph-top"><div class="legend"><span><i class="dot approved"></i>Acreditada</span><span><i class="dot current"></i>En curso</span><span><i class="dot failed"></i>Reprobada</span><span><i class="dot pending"></i>Pendiente</span><span><i class="dot planned"></i>Planeada</span></div><label class="inline-control">Vista <select id="network-mode"><option value="all">Todas las materias</option><option value="required">Obligatorias</option><option value="elective">Optativas</option></select></label></div><div id="network" class="graph-scroll" tabindex="0" aria-label="Mapa de materias por inscripción"></div><div id="network-detail"></div></div>
+    </section>
+    <section id="planeacion" class="page" hidden aria-labelledby="title-plan">
+      <div class="page-title"><div><p class="eyebrow">Simulador de inscripción</p><h1 id="title-plan">Mi planeación</h1><p>Organiza varias inscripciones futuras y revisa sus dependencias, carga y proyección.</p></div><button class="button primary" data-action="new-term">+ Añadir semestre</button></div>
+      <div id="plan-summary"></div>
+      <div class="planner-grid">
+        <div class="panel planner-main"><div id="plan-terms" class="term-tabs"></div><div id="plan-selection"></div></div>
+        <aside class="panel planner-side"><h2>Materias para inscribir</h2><p class="subtle">Agrega una materia al semestre seleccionado.</p><label class="search">Buscar<input id="plan-search" type="search" placeholder="Nombre o clave..."></label><label>Mostrar<select id="plan-filter"><option value="all">Todas las disponibles</option><option value="ready">Sin bloqueo conocido</option><option value="required">Obligatorias pendientes</option><option value="elective">Optativas</option></select></label><div id="plan-options"></div></aside>
+      </div>
+      <div class="note">La simulación supone la aprobación de las materias planeadas que tienen requisitos compatibles. Confirma disponibilidad, oferta, requisitos de créditos y horarios en SIIAE.</div>
+    </section>
+    <section id="egreso" class="page" hidden aria-labelledby="title-egreso">
+      <div class="page-title"><div><p class="eyebrow">Control de trayectoria</p><h1 id="title-egreso">Egreso y respaldo</h1><p>Registra tus actividades complementarias y guarda una copia de tu trayectoria.</p></div></div>
+      <div class="two-col"><div class="panel"><h2>Actividades universitarias</h2><p class="subtle">Registra los créditos acreditados oficialmente por área, incluidos los decimales que aparezcan en tu kárdex.</p><div id="activities"></div></div><div class="panel"><h2>Requisitos de egreso</h2><p class="subtle">Lista personal de seguimiento. Confirma la acreditación oficial.</p><div id="checks"></div></div></div>
+      <div class="panel data-panel"><h2>Tus datos</h2><p>El sitio guarda tus registros en el navegador. Exporta un respaldo para pasar a otro equipo o recuperar la información.</p><div class="actions"><button class="button primary" data-action="export">Descargar respaldo JSON</button><label class="button file-button">Importar respaldo<input type="file" id="backup-input" accept=".json,application/json"></label><button class="button danger" data-action="reset">Borrar datos locales</button></div></div>
+      <div class="panel sources"><h2>Fuentes y alcance</h2><p>Proyecto estudiantil independiente para la revisión IS75LI0103 (enero de 2015). El catálogo contiene 51 materias obligatorias, 15 optativas identificadas y 38 relaciones documentadas. La revisión de seriaciones aún es parcial. Verifica el plan asignado a tu matrícula y las reglas vigentes antes de inscribirte.</p><ul><li><a href="https://www.ugto.mx/images/planes/licenciatura-en-ingenieria-mecanica.pdf" target="_blank" rel="noopener noreferrer">Plan de estudios publicado por la UG ↗</a></li><li><a href="https://www.dae.ugto.mx/SIIAEAlumnos/Main/Kardex/wfAvancePlanEstudios.aspx" target="_blank" rel="noopener noreferrer">Red de materias en SIIAE ↗</a></li><li><a href="https://www.ugto.mx/gacetauniversitaria/images/normatividad-2021/reglamento-academico-de-la-universidad-de-guanajuato.pdf" target="_blank" rel="noopener noreferrer">Reglamento Académico ↗</a></li></ul><p><b>Avance:</b> créditos acreditados computables hasta el límite obligatorio, optativo y de actividades de cada área. <b>Promedio:</b> suma de calificaciones cuantitativas acreditadas por sus créditos, dividida entre los créditos de esas materias. El resultado es una estimación personal. Las evaluaciones cualitativas se excluyen.</p></div>
+    </section>
+  </main>
+  <footer><div class="shell footer-inner"><span>Planeador LIME · Proyecto estudiantil</span><span>Ingeniería Mecánica · DICIS · <a href="#egreso">Fuentes y privacidad</a></span></div></footer>
+  <dialog id="course-dialog"><form method="dialog" id="course-form"><div class="dialog-head"><div><p class="eyebrow" id="course-code"></p><h2 id="course-title"></h2></div><button type="button" class="close-button" aria-label="Cerrar" data-action="close-course">×</button></div><div id="course-info"></div><label>Estado<select id="course-status"><option value="pending">Pendiente / sin cursar</option><option value="current">En curso</option><option value="failed">Reprobada</option><option value="approved">Acreditada</option></select></label><div class="form-row"><label>Calificación final (opcional)<input id="course-grade" type="number" min="0" max="10" step="0.01" placeholder="Ej. 9.0"></label><label>Semestre cursado (opcional)<input id="course-term" type="number" min="1" max="30" step="1" placeholder="Ej. 4"></label></div><p class="subtle">Deja la calificación vacía si es cualitativa o aún no la conoces.</p><details class="evaluations"><summary>Evaluaciones y actividades de la materia</summary><div id="evaluation-summary"></div><div id="evaluation-rows"></div><button type="button" class="button small" data-action="add-evaluation">+ Añadir evaluación</button><p class="subtle">Registra las ponderaciones indicadas por tu profesor. El cálculo es independiente de la calificación oficial.</p></details><p id="course-error" class="form-error" role="alert"></p><div class="actions dialog-actions"><button type="button" class="button" data-action="close-course">Cancelar</button><button class="button primary" type="submit">Guardar registro</button></div></form></dialog>
+  <dialog id="elective-dialog"><form id="elective-form"><div class="dialog-head"><h2>Registrar otra optativa</h2><button type="button" class="close-button" data-action="close-elective" aria-label="Cerrar">×</button></div><p class="subtle">Agrega una optativa cuya acreditación para LIME hayas confirmado en Control Escolar.</p><label>Clave oficial<input id="elective-code" required maxlength="20" pattern="[A-Za-z0-9_-]+"></label><label>Nombre de la UDA<input id="elective-name" required maxlength="100"></label><label>Área<select id="elective-area"></select></label><label>Créditos<input id="elective-credits" required type="number" min="1" max="20" step="1"></label><p id="elective-error" class="form-error" role="alert"></p><div class="actions dialog-actions"><button type="button" class="button" data-action="close-elective">Cancelar</button><button class="button primary" type="submit">Agregar</button></div></form></dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
+
+
