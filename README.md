@@ -48,5 +48,4 @@ Además de las relaciones registradas en la primera versión, SIIAE mostró las 
 
 El proyecto es HTML, CSS y JavaScript nativo sin dependencias de ejecución. Actualiza el catálogo en `curriculum.js` cuando exista una revisión oficial del plan. El modelo de cálculo reside en `model.js` y la interfaz en `app.js`. La fuente Raleway está distribuida bajo OFL (véase `assets/raleway-ofl.txt`).
 
-Para publicar con GitHub Pages, utiliza la rama principal y la raíz del repositorio.
 
